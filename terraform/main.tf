@@ -26,12 +26,14 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_traffic_ipv4" {
 
 resource "aws_s3_bucket" "data_bucket" {
     bucket = "${var.app_name}-${var.environment}-data-bucket"
-    description = "S3 bucket for storing data for ${var.app_name} application"
+    force_destroy = true
 }
 
 # we will be able to look up the bucket name from SSM Parameter Store
+# if your scripts need direct access to upload/download files from the bucket
 resource "aws_ssm_parameter" "data-bucket-name-parameter" {
     name = "/${var.app_name}/${var.environment}/data-bucket-name"
+    value = aws_s3_bucket.data_bucket.bucket
     type = "String"
 }
 

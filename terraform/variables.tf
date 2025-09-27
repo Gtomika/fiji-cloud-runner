@@ -61,8 +61,3 @@ variable "instance_type" {
     type = string
     description = "EC2 instance type"
 }
-
-variable "fiji_download_url" {
-    type = string
-    description = "URL to download Fiji from"
-}
